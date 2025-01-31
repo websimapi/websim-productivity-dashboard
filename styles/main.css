@@ -40,17 +40,40 @@ body {
   display: block;
   position: relative;
   height: calc(100vh - 4rem);
+  overflow: hidden;
 }
 
 .dashboard section {
   position: absolute;
   min-width: 300px;
+  min-height: 200px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 6rem);
   resize: both;
   overflow: auto;
+  touch-action: none;
+  transition: width 0.1s, height 0.1s;
+}
+
+.dashboard section.dragging {
+  transition: none;
+}
+
+.dashboard section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  cursor: se-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--accent-color) 50%);
 }
 
 .section-header {
   cursor: move;
+  touch-action: none;
+  user-select: none;
   padding: 0.5rem;
   background-color: var(--accent-color);
   color: white;

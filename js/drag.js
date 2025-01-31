@@ -1,3 +1,5 @@
+import interact from 'https://cdn.jsdelivr.net/npm/@interactjs/interactjs/index.js';
+
 export class DragManager {
   constructor(userManager) {
     this.userManager = userManager;
@@ -5,62 +7,88 @@ export class DragManager {
   }
 
   init() {
-    document.querySelectorAll('.section-header').forEach(header => {
-      this.makeDraggable(header.parentElement);
-    });
+    const sections = document.querySelectorAll('.dashboard section');
 
-    let resizeObserver = new ResizeObserver(() => {
-      this.userManager.saveLayout();
-    });
+    interact('.dashboard section')
+      .draggable({
+        inertia: true,
+        modifiers: [
+          interact.modifiers.restrictRect({
+            restriction: 'parent',
+            endOnly: true
+          })
+        ],
+        listeners: {
+          move: this.dragMoveListener.bind(this),
+          end: () => this.userManager.saveLayout()
+        }
+      })
+      .resizable({
+        edges: { left: true, right: true, bottom: true, top: true },
+        restrictEdges: {
+          outer: 'parent',
+          endOnly: true
+        },
+        restrictSize: {
+          min: { width: 300, height: 200 }
+        },
+        inertia: true,
+        listeners: {
+          move: this.resizeMoveListener.bind(this),
+          end: () => this.userManager.saveLayout()
+        }
+      });
 
-    document.querySelectorAll('.dashboard section').forEach(section => {
-      resizeObserver.observe(section);
+    // Set initial positions
+    sections.forEach(section => {
+      if (!section.style.transform) {
+        section.style.transform = 'translate(0px, 0px)';
+      }
     });
   }
 
-  makeDraggable(element) {
-    const header = element.querySelector('.section-header');
-    let isDragging = false;
-    let currentX;
-    let currentY;
-    let initialX;
-    let initialY;
-    let xOffset = 0;
-    let yOffset = 0;
+  dragMoveListener(event) {
+    const target = event.target;
+    const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
+    const y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
 
-    header.addEventListener('mousedown', (e) => {
-      initialX = e.clientX - xOffset;
-      initialY = e.clientY - yOffset;
-      
-      if (e.target === header) {
-        isDragging = true;
-      }
-    });
+    // Keep the element within viewport bounds
+    const rect = target.getBoundingClientRect();
+    const parentRect = target.parentElement.getBoundingClientRect();
+    
+    const maxX = parentRect.width - rect.width;
+    const maxY = parentRect.height - rect.height;
+    
+    const boundedX = Math.min(Math.max(0, x), maxX);
+    const boundedY = Math.min(Math.max(0, y), maxY);
 
-    document.addEventListener('mousemove', (e) => {
-      if (isDragging) {
-        e.preventDefault();
-        currentX = e.clientX - initialX;
-        currentY = e.clientY - initialY;
-        xOffset = currentX;
-        yOffset = currentY;
+    target.style.transform = `translate(${boundedX}px, ${boundedY}px)`;
+    target.setAttribute('data-x', boundedX);
+    target.setAttribute('data-y', boundedY);
+  }
 
-        element.style.transform = 
-          `translate(${currentX}px, ${currentY}px)`;
-      }
-    });
+  resizeMoveListener(event) {
+    const target = event.target;
+    let x = (parseFloat(target.getAttribute('data-x')) || 0);
+    let y = (parseFloat(target.getAttribute('data-y')) || 0);
 
-    document.addEventListener('mouseup', () => {
-      if (isDragging) {
-        isDragging = false;
-        
-        const rect = element.getBoundingClientRect();
-        element.style.transform = '';
-        element.style.top = `${rect.top}px`;
-        element.style.left = `${rect.left}px`;
-        
-        this.userManager.saveLayout();
-      }
-    });
+    // Update the element's style
+    target.style.width = `${event.rect.width}px`;
+    target.style.height = `${event.rect.height}px`;
+
+    // Handle edge dragging
+    x += event.deltaRect.left;
+    y += event.deltaRect.top;
+
+    // Keep within bounds
+    const parentRect = target.parentElement.getBoundingClientRect();
+    const rect = target.getBoundingClientRect();
+    
+    x = Math.min(Math.max(0, x), parentRect.width - rect.width);
+    y = Math.min(Math.max(0, y), parentRect.height - rect.height);
+
+    target.style.transform = `translate(${x}px, ${y}px)`;
+    target.setAttribute('data-x', x);
+    target.setAttribute('data-y', y);
   }
 }
