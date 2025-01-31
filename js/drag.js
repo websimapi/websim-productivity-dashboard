@@ -7,8 +7,6 @@ export class DragManager {
   }
 
   init() {
-    const sections = document.querySelectorAll('.dashboard section');
-
     interact('.dashboard section')
       .draggable({
         inertia: true,
@@ -18,6 +16,7 @@ export class DragManager {
             endOnly: true
           })
         ],
+        autoScroll: true,
         listeners: {
           move: this.dragMoveListener.bind(this),
           end: () => this.userManager.saveLayout()
@@ -38,56 +37,49 @@ export class DragManager {
           end: () => this.userManager.saveLayout()
         }
       });
-
-    // Set initial positions
-    sections.forEach(section => {
-      if (!section.style.transform) {
-        section.style.transform = 'translate(0px, 0px)';
-      }
-    });
   }
 
   dragMoveListener(event) {
     const target = event.target;
-    const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
-    const y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
-
-    // Keep the element within viewport bounds
     const rect = target.getBoundingClientRect();
     const parentRect = target.parentElement.getBoundingClientRect();
-    
-    const maxX = parentRect.width - rect.width;
-    const maxY = parentRect.height - rect.height;
-    
-    const boundedX = Math.min(Math.max(0, x), maxX);
-    const boundedY = Math.min(Math.max(0, y), maxY);
 
-    target.style.transform = `translate(${boundedX}px, ${boundedY}px)`;
-    target.setAttribute('data-x', boundedX);
-    target.setAttribute('data-y', boundedY);
+    // Calculate new position
+    let x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
+    let y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
+
+    // Ensure the element stays within bounds
+    x = Math.min(Math.max(0, x), parentRect.width - rect.width);
+    y = Math.min(Math.max(0, y), parentRect.height - rect.height);
+
+    // Update position
+    target.style.left = `${x}px`;
+    target.style.top = `${y}px`;
+    
+    target.setAttribute('data-x', x);
+    target.setAttribute('data-y', y);
   }
 
   resizeMoveListener(event) {
     const target = event.target;
+
+    // Update element size
+    let width = event.rect.width;
+    let height = event.rect.height;
+
+    // Update position if resizing from left/top edges
     let x = (parseFloat(target.getAttribute('data-x')) || 0);
     let y = (parseFloat(target.getAttribute('data-y')) || 0);
 
-    // Update the element's style
-    target.style.width = `${event.rect.width}px`;
-    target.style.height = `${event.rect.height}px`;
-
-    // Handle edge dragging
     x += event.deltaRect.left;
     y += event.deltaRect.top;
 
-    // Keep within bounds
-    const parentRect = target.parentElement.getBoundingClientRect();
-    const rect = target.getBoundingClientRect();
-    
-    x = Math.min(Math.max(0, x), parentRect.width - rect.width);
-    y = Math.min(Math.max(0, y), parentRect.height - rect.height);
+    // Apply the changes
+    target.style.width = `${width}px`;
+    target.style.height = `${height}px`;
+    target.style.left = `${x}px`;
+    target.style.top = `${y}px`;
 
-    target.style.transform = `translate(${x}px, ${y}px)`;
     target.setAttribute('data-x', x);
     target.setAttribute('data-y', y);
   }

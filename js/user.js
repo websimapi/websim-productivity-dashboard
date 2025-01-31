@@ -9,6 +9,12 @@ export class UserManager {
   init() {
     this.setupUserMenu();
     this.loadUserData();
+    
+    // Set default positions if no user exists
+    if (!this.currentUser) {
+      const defaultLayout = this.getDefaultLayout();
+      this.applyLayout(defaultLayout);
+    }
   }
 
   setupUserMenu() {
@@ -98,17 +104,10 @@ export class UserManager {
 
   getDefaultLayout() {
     return {
-      'clock-section': { top: '2rem', left: '2rem', width: '400px' },
-      'calendar-section': { top: '2rem', left: '420rem', width: '400px' },
-      'tasks-section': { top: '2rem', left: '840rem', width: '400px' }
+      'clock-section': { top: '1rem', left: '1rem', width: '400px', height: '300px' },
+      'calendar-section': { top: '1rem', left: '420px', width: '400px', height: '500px' },
+      'tasks-section': { top: '1rem', left: '840px', width: '400px', height: '600px' }
     };
-  }
-
-  loadUserData() {
-    if (this.currentUser) {
-      document.querySelector('.current-user-name').textContent = this.currentUser.name;
-      this.applyLayout(this.currentUser.settings.layout);
-    }
   }
 
   applyLayout(layout) {
@@ -120,6 +119,13 @@ export class UserManager {
         });
       }
     });
+  }
+
+  loadUserData() {
+    if (this.currentUser) {
+      document.querySelector('.current-user-name').textContent = this.currentUser.name;
+      this.applyLayout(this.currentUser.settings.layout);
+    }
   }
 
   saveLayout() {

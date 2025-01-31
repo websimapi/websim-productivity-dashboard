@@ -41,6 +41,7 @@ body {
   position: relative;
   height: calc(100vh - 4rem);
   overflow: hidden;
+  padding: 1rem;
 }
 
 .dashboard section {
@@ -49,7 +50,9 @@ body {
   min-height: 200px;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 6rem);
-  resize: both;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
   overflow: auto;
   touch-action: none;
   transition: width 0.1s, height 0.1s;
@@ -117,13 +120,6 @@ body {
 
 [data-theme="dark"] .theme-toggle .sun {
   display: block;
-}
-
-section {
-  background-color: var(--bg-secondary);
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow);
 }
 
 button {
