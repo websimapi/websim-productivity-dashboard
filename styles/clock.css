@@ -1,0 +1,50 @@
+.clock-section {
+  text-align: center;
+}
+
+.clock {
+  margin-bottom: 2rem;
+}
+
+.clock .time {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.clock .date {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.format-toggle {
+  font-size: 0.9rem;
+  padding: 0.3rem 0.8rem;
+}
+
+.timer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.timer-display {
+  font-size: 2rem;
+  font-family: monospace;
+  margin-bottom: 1rem;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.timer-controls button {
+  flex: 1;
+  max-width: 100px;
+}
+
+.timer-controls .start { background-color: var(--success-color); }
+.timer-controls .stop { background-color: var(--error-color); }
+.timer-controls .reset { background-color: var(--warning-color); }

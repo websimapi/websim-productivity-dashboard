@@ -1,0 +1,94 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Dashboard</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/clock.css">
+  <link rel="stylesheet" href="styles/calendar.css">
+  <link rel="stylesheet" href="styles/tasks.css">
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="themeToggle" aria-label="Toggle dark/light theme">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path class="sun" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        <path class="moon" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="dashboard">
+    <section class="clock-section">
+      <div id="clock" class="clock">
+        <div class="time">00:00:00</div>
+        <div class="date">Monday, January 1, 2024</div>
+        <button class="format-toggle">12/24</button>
+      </div>
+      <div class="timer">
+        <div class="timer-display">00:00:00</div>
+        <div class="timer-controls">
+          <button class="start">Start</button>
+          <button class="stop">Stop</button>
+          <button class="reset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="calendar-header">
+        <button class="prev-month" aria-label="Previous month">&lt;</button>
+        <h2 class="current-month">January 2024</h2>
+        <button class="next-month" aria-label="Next month">&gt;</button>
+      </div>
+      <div class="calendar-grid">
+        <div class="weekdays"></div>
+        <div class="days"></div>
+      </div>
+      <dialog id="eventDialog">
+        <form method="dialog">
+          <h3>Add Event</h3>
+          <input type="text" id="eventTitle" placeholder="Event title" required>
+          <input type="time" id="eventTime" required>
+          <div class="dialog-buttons">
+            <button type="submit">Save</button>
+            <button type="button" class="close-dialog">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section class="tasks-section">
+      <div class="tasks-header">
+        <h2>Tasks</h2>
+        <button class="add-task">+ New Task</button>
+      </div>
+      <div class="task-filters">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="active">Active</button>
+        <button data-filter="completed">Completed</button>
+      </div>
+      <div class="task-list"></div>
+      <dialog id="taskDialog">
+        <form method="dialog">
+          <h3>Add Task</h3>
+          <input type="text" id="taskTitle" placeholder="Task title" required>
+          <input type="date" id="taskDueDate">
+          <select id="taskPriority">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <div class="dialog-buttons">
+            <button type="submit">Save</button>
+            <button type="button" class="close-dialog">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
